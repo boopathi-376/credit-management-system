@@ -1,0 +1,14 @@
+pandas>=2.0,<3.0
+scikit-learn>=1.4,<2.0
+psycopg2-binary>=2.9,<3.0
+sqlalchemy>=2.0,<2.1
+joblib>=1.3,<2.0
+
+# Additional models + explainability for the expanded credit-risk PD
+# pipeline (ml/pd_model/train.py) — NOT a dependency of the live
+# credit_management service, which still loads the original scikit-learn-
+# only pd_model.joblib via app/chat/risk_model.py; these only matter for
+# training/evaluating credit_risk_model.joblib.
+xgboost>=2.0,<4.0
+lightgbm>=4.0,<5.0
+shap>=0.45,<1.0

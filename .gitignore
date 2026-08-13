@@ -1,0 +1,12 @@
+database/docker/.env
+services/*/.env
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+services/*/logs/
+ml/data/external/
+ml/data/training/
+ml/models/
+

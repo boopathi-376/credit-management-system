@@ -1,0 +1,22 @@
+fastapi>=0.115,<0.116
+uvicorn[standard]>=0.32,<0.33
+sqlalchemy>=2.0,<2.1
+psycopg2-binary>=2.9,<3.0
+pydantic>=2.9,<3.0
+pydantic-settings>=2.6,<3.0
+python-dotenv>=1.0,<2.0
+pytest>=8.3,<9.0
+httpx>=0.27,<0.28
+
+# Loads ml/models/pd_model.joblib for the chat layer's informational risk
+# estimate (see app/chat/risk_model.py). Pinned to match the versions
+# ml/pd_model/train.py actually trained with (scikit-learn 1.6.1) —
+# unpickling a scikit-learn Pipeline across a differing major/minor
+# version is unreliable.
+scikit-learn==1.6.1
+pandas>=2.0,<3.0
+joblib>=1.3,<2.0
+
+# Runs the expiry sweep and stale-chat-session cleanup in-process — see
+# app/scheduler.py for why (previously nothing called either at all).
+apscheduler>=3.10,<3.11

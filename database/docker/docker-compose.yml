@@ -1,0 +1,21 @@
+services:
+  core_bank_db:
+    image: postgres:16
+    container_name: core_bank_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-core_bank}
+      POSTGRES_USER: ${POSTGRES_USER:-core_bank_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - core_bank_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-core_bank_admin} -d ${POSTGRES_DB:-core_bank}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  core_bank_data:
